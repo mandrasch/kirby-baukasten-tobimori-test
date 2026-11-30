@@ -100,6 +100,7 @@ return [
 			return $menu
 				->separator()
 				->area('users')
+				->area('system')
 				->area('plausible')
 				->area('retour')
 				->area('queues')
