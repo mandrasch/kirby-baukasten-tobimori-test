@@ -1,0 +1,8 @@
+{
+	"printWidth": 120,
+	"semi": false,
+	"trailingComma": "none",
+	"useTabs": true,
+	"experimentalSortImports": {},
+	"ignorePatterns": ["site/translations/*.json"]
+}

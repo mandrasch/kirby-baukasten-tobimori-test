@@ -1,0 +1,7 @@
+title: Administrator
+description: Has access to all content and administrative tools.
+
+fields:
+  favorites:
+    label: Favorites
+    type: pages

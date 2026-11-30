@@ -1,0 +1,40 @@
+title: Images
+image:
+  icon: file-image
+  back: "transparent"
+  color: "var(--color-gray-600)"
+  query: false
+
+options:
+  # access
+  changeSlug: false
+  changeStatus: false
+  # changeTemplate
+  changeTitle: false
+  # create
+  delete: false
+  duplicate: false
+  # list
+  move: false
+  preview: false
+  # sort
+  update: false
+
+status:
+  draft: false
+  unlisted: true
+  listed: false
+
+sections:
+  files:
+    label: All Images
+    type: files
+    layout: cardlets
+    template: image
+    uploads:
+      template: image
+    search: true
+    sortBy: filename desc
+    info: "{{ file.alt.toAltText.toField.isNotEmpty ? file.filename : '' }}"
+    text: "{{ file.alt.toAltText.toField.or(file.filename) }}"
+    limit: 100

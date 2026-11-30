@@ -1,0 +1,16 @@
+extends: pages/images
+title: Files
+image:
+  icon: file-word
+
+sections:
+  files:
+    label: All Documents
+    type: files
+    template: file
+    layout: table
+    limit: 60
+    uploads:
+      template: file
+    search: true
+    sortBy: filename desc

@@ -1,0 +1,11 @@
+extends: blocks/_base
+title: Example Block
+icon: title
+label: "{{ text }}"
+
+tabs:
+  content:
+    fields:
+      text:
+        label: Enter Your Text
+        type: text

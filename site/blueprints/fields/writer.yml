@@ -1,0 +1,7 @@
+label: Text
+type: writer
+marks:
+  - bold
+  - link
+  - email
+inline: true

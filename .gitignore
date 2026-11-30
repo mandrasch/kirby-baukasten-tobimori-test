@@ -1,0 +1,74 @@
+# System files
+# ------------
+
+Icon
+.DS_Store
+
+# Temporary files
+# ---------------
+
+/public/media/*
+!/public/media/.gitkeep
+
+# Lock files
+# ---------------
+
+hot
+.lock
+
+# Editors
+# (sensitive workspace files)
+# ---------------------------
+
+*.sublime-workspace
+/.vscode
+/.idea
+
+# Dependencies
+# ---------------------
+
+/vendor
+/node_modules
+
+# Build files
+# ---------------------
+
+/types.php
+/public/dist
+/site/panel
+
+# -------------SECURITY-------------
+# NEVER publish these files via Git!
+# -------------SECURITY-------------
+
+# Environmment
+# ---------------
+
+.env
+.env.local
+
+# Accounts
+# ---------------
+
+/data/storage/accounts/*
+!/data/storage/accounts/.gitkeep
+
+# Runtime Files
+# ---------------
+
+/data/runtime/*
+!/data/runtime/README.md
+!.gitkeep
+
+# Content Files
+# ---------------
+
+/data/storage/content/*
+!/data/storage/content/.gitkeep
+/data/storage/retour/*
+
+# License
+# ---------------
+
+/data/storage/.license
+i18n.cache

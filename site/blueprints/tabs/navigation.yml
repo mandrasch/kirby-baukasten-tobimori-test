@@ -1,0 +1,26 @@
+icon: bars
+label: Navigation & Footer
+columns:
+  - width: 1/4
+    fields:
+      _navigation:
+        label: Navigation
+        type: headline
+  - width: 3/4
+    sections:
+      placeholder: &placeholder
+        headline: Placeholder
+        type: info
+        text: " "
+  - width: 1
+    fields:
+      _line1: &line
+        type: line
+  - width: 1/4
+    fields:
+      _footer:
+        label: Footer
+        type: headline
+  - width: 3/4
+    sections:
+      placeholder: *placeholder

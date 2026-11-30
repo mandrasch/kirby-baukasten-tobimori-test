@@ -1,0 +1,25 @@
+extends: pages/layout
+
+title: Home Page
+image:
+  icon: home
+
+options:
+  # access
+  # changeSlug
+  # changeStatus
+  # changeTemplate
+  # changeTitle
+  # create
+  delete: false
+  duplicate: false
+  # list
+  move: false
+  # preview
+  # sort
+  # update
+
+tabs:
+  content:
+    columns:
+      sidebar: false
