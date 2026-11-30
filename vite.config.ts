@@ -33,7 +33,7 @@ const kirbyTypes = (): Plugin => {
 					isGeneratingTypes = true
 
 					try {
-						await execAsync("kirby types:create --force")
+						await execAsync("php vendor/bin/kirby types:create --force")
 					} catch (error) {
 						console.error("❌ Type generation failed:", error)
 					} finally {
@@ -46,6 +46,14 @@ const kirbyTypes = (): Plugin => {
 }
 
 const publicUrls = [process.env.PORTLESS_URL, process.env.PORTLESS_TAILSCALE_URL].filter((url) => url !== undefined)
+
+const isDdev = process.env.IS_DDEV_PROJECT === "true"
+const ddevPrimaryUrl = process.env.DDEV_PRIMARY_URL_WITHOUT_PORT
+const ddevViteUrl = ddevPrimaryUrl ? `${ddevPrimaryUrl}:5173` : undefined
+const ddevHostnames = [
+	...(process.env.DDEV_HOSTNAME?.split(",") ?? []),
+	...(ddevViteUrl ? [new URL(ddevViteUrl).hostname] : [])
+].filter(Boolean)
 
 const kirbyServer = (port: number): Plugin => ({
 	name: "kirby-server",
@@ -146,7 +154,7 @@ export default defineConfig(async ({ mode }) => {
 				exclude: [/\.(png|jpe?g|webp|avif|gif|woff2?)$/]
 			}),
 			devtoolsJson(),
-			kirbyServer(kirbyPort),
+			...(isDdev ? [] : [kirbyServer(kirbyPort)]),
 			kirbyTypes()
 		],
 		css: {
@@ -156,22 +164,33 @@ export default defineConfig(async ({ mode }) => {
 			}
 		},
 		server: {
-			host: "localhost",
-			port: Number(env.VITE_DEV_PORT || 3000),
-			strictPort: false,
-			origin: "",
-			allowedHosts: publicUrls.map((url) => new URL(url).hostname),
-			proxy: {
-				// we proxy anything except the folders our vite dev assets are in
-				"^(?!/src|/node_modules|/@vite|/@react-refresh|/assets).*$": {
-					target: `http://127.0.0.1:${kirbyPort}`,
-					// kirby uses the php server port unless a proxy header is set
-					configure: (proxy) =>
-						proxy.on("proxyReq", (proxyReq, req) => {
-							if (!req.headers["x-forwarded-host"]) proxyReq.setHeader("x-forwarded-host", req.headers.host ?? "")
-						})
-				}
-			}
+			host: isDdev ? "0.0.0.0" : "localhost",
+			port: isDdev ? 5173 : Number(env.VITE_DEV_PORT || 3000),
+			strictPort: isDdev,
+			origin: isDdev ? (ddevViteUrl ?? "") : "",
+			allowedHosts: isDdev
+				? ddevHostnames.length
+					? ddevHostnames
+					: true
+				: publicUrls.map((url) => new URL(url).hostname),
+			cors: isDdev
+				? {
+						origin: /https?:\/\/([A-Za-z0-9.-]+)?(\.ddev\.site)(?::\d+)?$/
+					}
+				: undefined,
+			proxy: isDdev
+				? undefined
+				: {
+						// we proxy anything except the folders our vite dev assets are in
+						"^(?!/src|/node_modules|/@vite|/@react-refresh|/assets).*$": {
+							target: `http://127.0.0.1:${kirbyPort}`,
+							// kirby uses the php server port unless a proxy header is set
+							configure: (proxy) =>
+								proxy.on("proxyReq", (proxyReq, req) => {
+									if (!req.headers["x-forwarded-host"]) proxyReq.setHeader("x-forwarded-host", req.headers.host ?? "")
+								})
+						}
+					}
 		}
 	}
 })

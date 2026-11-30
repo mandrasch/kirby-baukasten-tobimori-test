@@ -9,7 +9,7 @@
 		"build": "pnpm run \"/build:/\"",
 		"build:site": "vite build",
 		"build:panel": "cd src/panel && kirbyup index.js --out-dir ../../site/panel",
-		"types": "kirby types:create --force && tsc --noEmit",
+		"types": "php vendor/bin/kirby types:create --force && tsc --noEmit",
 		"lint": "oxlint",
 		"lint:fix": "oxlint --fix",
 		"fmt": "oxfmt .",

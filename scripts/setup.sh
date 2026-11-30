@@ -25,3 +25,11 @@ if [[ -f .env ]] && ! grep -q '^CONTENT_SALT=.' .env; then
 	# write through the worktree symlink, sed -i would replace it with a copy
 	printf '%s\n' "$env" > .env
 fi
+
+if [[ -f .env && "${IS_DDEV_PROJECT:-}" == "true" && -n "${DDEV_PRIMARY_URL:-}" ]]; then
+	appUrl="APP_URL=${DDEV_PRIMARY_URL}"
+	env="$(sed "s|^APP_URL=.*|${appUrl}|" .env)"
+	grep -q '^APP_URL=' .env || env+=$'\n'"$appUrl"
+	# write through the worktree symlink, sed -i would replace it with a copy
+	printf '%s\n' "$env" > .env
+fi
